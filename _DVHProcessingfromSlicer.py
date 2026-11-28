@@ -23,7 +23,7 @@ compartments = ['Lung_R','L_kidney','R_DeepFemoral','L_AnteriorTib','L_Arm Regio
                 'R_Kidney', 'L_DeepFemoral', 'Pancreas', 'L_int', 'Stomach', 'L_PostTib']
 compartmentnumbers = [27,9,23,20,12,18,25,7,1,26,10,2,0,24,3,22,15,6,19,4,8,5,21]
 for fieldname in fieldnames:
-    filepath = os.path.join(cd,'TMI_Files\\DVH_Data',fieldname+'.csv')
+    filepath = os.path.join(cd,'TMLI_Files\\DVH_Data',fieldname+'.csv')
     df = pd.read_csv(filepath)
     for i in range(len(compartmentnumbers)): #Going through each compartment
         compartment = compartments[i]
@@ -33,7 +33,7 @@ for fieldname in fieldnames:
         volumeData = df[columns[1]].to_numpy()
         finalData = np.vstack((volumeData,doseData))
     
-        filename = os.path.join(cd,'TMI_Files\\CompartmentData\\',fieldname,str(compartmentnumber)+'DVH.npy')
+        filename = os.path.join(cd,'TMLI_Files\\CompartmentData\\',fieldname,str(compartmentnumber)+'DVH.npy')
         
         np.save(filename,finalData)
         

@@ -1,0 +1,87 @@
+# -*- coding: utf-8 -*-
+"""
+Created on Thu Jan  8 13:29:53 2026
+
+@author: cbnor
+"""
+
+import numpy as np
+import matplotlib.pyplot as plt
+import os
+from scipy import stats
+plt.style.use('ggplot')
+#%%
+filename = "allVMAT_dstSize.npy"
+filename2 = "allVMAT_dstSize_part2.npy"
+cd = os.getcwd()
+
+results = np.load(os.path.join(cd,filename))
+results2 = np.load(os.path.join(cd,filename2))
+
+results =results[:12,:]
+results2 =results2[12:,:]
+
+results= np.append(results,results2,axis=0)
+
+mean = results[:,0]
+std = results[:,1]
+dstArray =np.round(np.linspace(0.025,1,num=40,endpoint=True), decimals=3)
+dstArray = dstArray[::-1]
+upper = mean + std
+lower = mean - std
+plt.plot(dstArray, mean, color='blue', linewidth=2, label='Mean Dose to Blood')
+plt.fill_between(
+    dstArray,
+    lower,
+    upper,
+    color='blue',
+    alpha=0.2,
+    label='Error Band',
+)
+plt.gca().invert_yaxis() 
+plt.ylabel('Mean Dose to Blood')
+plt.xlabel('Dose Sampling Time Step Size')
+plt.show()
+
+
+
+#mean= mean[mean != 0]
+#std = std[std!=0]
+
+#resMean = stats.spearmanr(mean,BVnum)
+#resStd = stats.spearmanr(std,BVnum)
+
+#%%
+filename = "Co60Sweeping_dstSize.npy"
+filename2 ="Co60Sweeping_dstSize_part2.npy"
+
+cd = os.getcwd()
+
+results = np.load(os.path.join(cd,filename))
+results2 = np.load(os.path.join(cd,filename2))
+
+results =results[:22,:]
+results2 =results2[22:,:]
+
+results= np.append(results,results2,axis=0)
+dstArray = np.round(np.linspace(0.002,1,num=40,endpoint=True), decimals=3)
+dstArray = dstArray[::-1]
+
+mean = results[:,0]
+std = results[:,1]
+
+upper = mean + std
+lower = mean - std
+plt.plot(dstArray, mean, color='blue', linewidth=2, label='Mean Dose to Blood')
+plt.fill_between(
+    dstArray,
+    lower,
+    upper,
+    color='blue',
+    alpha=0.2,
+    label='Error Band',
+)
+plt.gca().invert_yaxis() 
+plt.ylabel('Mean Dose to Blood')
+plt.xlabel('Dose Sampling Time Step Size')
+plt.show()

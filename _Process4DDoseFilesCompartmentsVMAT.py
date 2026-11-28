@@ -10,13 +10,13 @@ import numpy as np
 import physt 
 import matplotlib.pyplot as plt
 #%%Files names and manual data 
-fieldnames = ['Abdo1', 'Chest', 'Pelvis1', 'Abdo2', 'Head', 'Pelvis2', 'LegINF','LegSUP']#, 'LFoot', 'RFoot']#'HeadL', 'HeadR'
-compartmentnumbers = [27]# [0,1,2,3,4,5,6,7,8,9,10,12,15,18,19,20,21,22,23,24,25,26,27]
+fieldnames = ['Abdo1','Chest', 'Pelvis1', 'Abdo2', 'Head', 'Pelvis2', 'LegINF','LegSUP']#, 'LFoot', 'RFoot']#'HeadL', 'HeadR'
+compartmentnumbers = [0,1,2,3,4,5,6,7,8,9,10,12,15,18,19,20,21,22,23,24,25,26,27]
 
 cd = os.getcwd()
-filelocation = "TMI_Files\\4DDose_Raw_Data"
-writelocation = "TMI_Files\\CompartmentData\\"
-MUtimeloc = os.path.join(cd,"TMI_Files\\MUvsTimeArray")
+filelocation = "TMLI_Files\\4DDose_Raw_Data"
+writelocation = "TMLI_Files\\CompartmentData\\"
+MUtimeloc = os.path.join(cd,"TMLI_Files\\MUvsTimeArray")
 
 num_files  = 80
 #%% FCN: Read edepheader
@@ -80,7 +80,7 @@ def MU2Time(MUarray,key):
 for compartmentnum in compartmentnumbers:
     filename = os.path.join(cd,filelocation,str(compartmentnum))
     for iso in fieldnames:
-        isoname = os.path.join(filename,'VCCN_XCAT_'+iso+"_plan06")
+        isoname = os.path.join(filename,'VCCN_XCAT_'+iso+"_plan08")
         muTime = np.load(os.path.join(MUtimeloc,iso+".npy" ))
         for sub_files in range(1,num_files+1):
             headerfile = os.path.join(cd,isoname +"_w" + str(sub_files) + '.edepheader')
@@ -129,9 +129,9 @@ for compartmentnum in compartmentnumbers:
         bin_data = hist.bin_left_edges
         event_trace = np.concatenate(([bin_data], [norm_freq]),axis=0)
     
-        #plt.plot(event_trace[0,:],event_trace[1,:])
-        #plt.title(iso+str(compartmentnum))
-        #plt.show()
+        # plt.plot(event_trace[0,:],event_trace[1,:])
+        # plt.title(iso+str(compartmentnum))
+        # plt.show()
 
         #Save the data
         savefilename = os.path.join(cd,writelocation,iso,str(compartmentnum) +'eventTrace.npy')

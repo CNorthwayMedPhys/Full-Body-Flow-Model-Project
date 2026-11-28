@@ -631,7 +631,7 @@ class Network (object):
                             BV._dwelltime = 0 
                             
                 ######ADD DO HERE #####                
-                if int(localTime*1000) % int(dst*1000) == 0:
+                if int(localTime*100000) % int(dst*100000) == 0:
                     if BV.location > 27:
                         newlocation = self.locations[BV.location]
                         VOIArray = newlocation.VOIMap
@@ -810,7 +810,7 @@ class Network (object):
                             BV._dwelltime = 0 
             
             ######ADD DOSE HERE #####                
-                if int(localTime*1000) % int(dst*1000) == 0:
+                if int(localTime*100000) % int(dst*100000) == 0:
                     if BV.location > 27:
                         newlocation = self.locations[BV.location]
                         VOIArray = newlocation.VOIMap
@@ -1017,9 +1017,15 @@ class Network (object):
 #%% Excute Simulation
 dstArray = np.round(np.linspace(0.002,1,num=40,endpoint=True), decimals=3)#Dose sampling time step size (s)
 results_array = np.zeros([40,2])
-j= 0
-for dst in dstArray:
+dstArray = dstArray[::-1]
+def round_to_even(n):
+    return round(n / 2, 3) * 2
+
+for j in [2,3,7,8,11,12,13,16,17,18,21,22,23,26,27,28,31,32,36,37,38,39]:
+    dst = dstArray[j]
+    dst = round_to_even(dst)
     def runSimulation(dummy_input):
+        
         nt = Network(dt, BV_num)
         nt.setTimes(T, Tss, Tfield, Ttrans)
         nt.intializeLocations()
@@ -1042,9 +1048,10 @@ for dst in dstArray:
         i += 1
     results_array[j,0] = np.mean(BV_data)
     results_array[j,1] = np.std(BV_data)
-    j+=1
+
     print(j)
-    np.save(os.path.join(cd,'Co60Sweeping_dstSize'),results_array)
+    print(results_array[j,0])
+    np.save(os.path.join(cd,'Co60Sweeping_dstSize_correction'),results_array)
 
     # # Create the histogram
     # plt.hist(dose, bins=25, alpha=0.7, color='skyblue', edgecolor='black', label='Blood Volume Dose')

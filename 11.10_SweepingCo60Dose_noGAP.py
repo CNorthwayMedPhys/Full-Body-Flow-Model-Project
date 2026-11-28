@@ -1016,7 +1016,7 @@ class Network (object):
 
     
 #%% Excute Simulation
-for j in range(1,2):
+for j in range(2,7):
     
     def runSimulation(dummy_input):
         nt = Network(dt, BV_num)
@@ -1040,7 +1040,7 @@ for j in range(1,2):
         BV_data[i] = dose_compartment + dose_vessel
         i += 1
     print(str(j))
-    np.save(os.path.join(cd,'Co60Sweeping_NoGAP'),BV_data)
+    np.save(os.path.join(cd,'Co60Sweeping_NoGAP'+str(j)),BV_data)
 
     # # Create the histogram
     # plt.hist(dose, bins=25, alpha=0.7, color='skyblue', edgecolor='black', label='Blood Volume Dose')

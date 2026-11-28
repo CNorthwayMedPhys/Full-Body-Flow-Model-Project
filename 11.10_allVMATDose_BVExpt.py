@@ -889,8 +889,8 @@ BVcount = np.logspace(1, 4.5, num=50, endpoint=True, base=10.0, dtype=int, axis=
 BVcount = np.unique(BVcount)
 results_array = np.zeros([50,2])
 j= 0
-for BV_num in BVcount:
-
+for j in range(47,len(BVcount)):
+    BV_num = BVcount[j]
     #Construct and intialize the network
     nt = Network(dt, BV_num)
     nt.setTimes(T, Tss)
@@ -918,8 +918,8 @@ for BV_num in BVcount:
     print(np.mean(BV_data))
     results_array[j,0] = np.mean(BV_data)
     results_array[j,1] = np.std(BV_data)
-    j+=1
-    np.save(os.path.join(cd,"allVMAT_BVCount.npy"),results_array)
+    
+    np.save(os.path.join(cd,"allVMAT_BVCount_part2.npy"),results_array)
       
         
 # dsts = np.arange(0.025,1.025,0.025) #Dose sample time step size (s)

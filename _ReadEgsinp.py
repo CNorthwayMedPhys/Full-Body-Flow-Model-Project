@@ -24,14 +24,14 @@ def normalizeMU (muArray):
 #%% Write .egsinp function
 def writeEgsinp(name,preamble,parameters,array, postamble):
     
-    writename = os.path.join(cd,"TMLI_Files/MCFiles/",name + ".egsinp")
+    writename = os.path.join(cd,"lowDRVMAT_Files/MCFiles/",name + ".egsinp")
 
     newPost = postamble[1]
     newPost = newPost.split(',')
     
     newWriteLocation = newPost[2]
     newWriteLocation = newWriteLocation.split("/")
-    newWriteLocation[6] = "08"
+    newWriteLocation[6] = "10"
     newWriteLocation[7] = name + ".txt"
     newWriteLocation = "/".join(newWriteLocation)
     newPost[2] = newWriteLocation
@@ -62,7 +62,7 @@ def writeEgsinp(name,preamble,parameters,array, postamble):
     
 #%%
 cd = os.getcwd()
-filename = "TMLI_Files\MCFiles\VCCN_XCAT_plan01.egsinp"
+filename = "lowDRVMAT_Files/MCFiles/VCCN_XCAT_plan01.egsinp"
 filepath = os.path.join(cd,filename)
 
 #Will contain all Control Values of interest for splitting up ALL files
@@ -94,7 +94,7 @@ for line in controlPoints:
 
 #%% First seperate iso1
 sI = 0
-eI = 720
+eI = 364
 
 head1Array = controlArray[sI:eI,:]
 cpkey.append(head1Array[-1,-1])
@@ -105,13 +105,13 @@ head1Array[:,-1] = newMU
 newCP = np.shape(head1Array)[0]
 parameters[2] = str(newCP)
 
-name = "VCCN_XCAT_Head_plan08"
+name = "VCCN_XCAT_Head_plan10"
 writeEgsinp(name, preamble, parameters, head1Array, postamble) 
 
 
 #%% Arcs around the chest
 sI = eI
-eI = 1798
+eI = 1092
 
 newArray = controlArray[sI:eI,:]
 cpkey.append(newArray[-1,-1])
@@ -122,12 +122,12 @@ newArray[:,-1] = newMU
 newCP = np.shape(newArray)[0]
 parameters[2] = str(newCP)
 
-name = "VCCN_XCAT_Chest_plan08"
+name = "VCCN_XCAT_Chest_plan10"
 writeEgsinp(name, preamble, parameters, newArray, postamble) 
 
 #%% 4 Arcs around the Abdomen
 sI = eI
-eI = 2338
+eI = 1638
 
 newArray = controlArray[sI:eI,:]
 cpkey.append(newArray[-1,-1])
@@ -138,12 +138,12 @@ newArray[:,-1] = newMU
 newCP = np.shape(newArray)[0]
 parameters[2] = str(newCP)
 
-name = "VCCN_XCAT_Abdo1_plan08"
+name = "VCCN_XCAT_Abdo_plan10"
 writeEgsinp(name, preamble, parameters, newArray, postamble) 
 
 #%% 4 Arcs around the Pelvis
 sI = eI
-eI = 2878
+eI = 2184
 
 newArray = controlArray[sI:eI,:]
 cpkey.append(newArray[-1,-1])
@@ -154,12 +154,12 @@ newArray[:,-1] = newMU
 newCP = np.shape(newArray)[0]
 parameters[2] = str(newCP)
 
-name = "VCCN_XCAT_Abdo2_plan08"
+name = "VCCN_XCAT_Pelvis_plan10"
 writeEgsinp(name, preamble, parameters, newArray, postamble) 
 
 #%%Knee Field
 sI = eI
-eI = 3418
+eI = 2548
 
 newArray = controlArray[sI:eI,:]
 cpkey.append(newArray[-1,-1])
@@ -170,48 +170,15 @@ newArray[:,-1] = newMU
 newCP = np.shape(newArray)[0]
 parameters[2] = str(newCP)
 
-name = "VCCN_XCAT_Pelvis1_plan08"
+name = "VCCN_XCAT_Knees_plan10"
 writeEgsinp(name, preamble, parameters, newArray, postamble) 
 
 #%%Knee Field
-sI = eI
-eI = 3958
-
-newArray = controlArray[sI:eI,:]
-cpkey.append(newArray[-1,-1])
-
-newMU = normalizeMU(newArray[:,-1])
-newArray[:,-1] = newMU
-
-newCP = np.shape(newArray)[0]
-parameters[2] = str(newCP)
-
-name = "VCCN_XCAT_Pelvis2_plan08"
-writeEgsinp(name, preamble, parameters, newArray, postamble) 
-
-#%%Knee Field
-sI = eI
-eI = 4022
-
-newArray = controlArray[sI:eI,:]
-cpkey.append(newArray[-1,-1])
-
-newMU = normalizeMU(newArray[:,-1])
-newArray[:,-1] = newMU
-
-newCP = np.shape(newArray)[0]
-parameters[2] = str(newCP)
-
-name = "VCCN_XCAT_LegSUP_plan08"
-writeEgsinp(name, preamble, parameters, newArray, postamble) 
-
-
-#%%Feet Field
 sI = eI
 eI = -1
 
 newArray = controlArray[sI:eI,:]
-#cpkey.append(newArray[-1,-1])
+cpkey.append(newArray[-1,-1])
 
 newMU = normalizeMU(newArray[:,-1])
 newArray[:,-1] = newMU
@@ -219,11 +186,44 @@ newArray[:,-1] = newMU
 newCP = np.shape(newArray)[0]
 parameters[2] = str(newCP)
 
-name = "VCCN_XCAT_LegINF_plan08"
+name = "VCCN_XCAT_Feet_plan10"
 writeEgsinp(name, preamble, parameters, newArray, postamble) 
 
+# #%%Knee Field
+# sI = eI
+# eI = 4022
+
+# newArray = controlArray[sI:eI,:]
+# cpkey.append(newArray[-1,-1])
+
+# newMU = normalizeMU(newArray[:,-1])
+# newArray[:,-1] = newMU
+
+# newCP = np.shape(newArray)[0]
+# parameters[2] = str(newCP)
+
+# name = "VCCN_XCAT_LegSUP_plan08"
+# writeEgsinp(name, preamble, parameters, newArray, postamble) 
+
+
+# #%%Feet Field
+# sI = eI
+# eI = -1
+
+# newArray = controlArray[sI:eI,:]
+# #cpkey.append(newArray[-1,-1])
+
+# newMU = normalizeMU(newArray[:,-1])
+# newArray[:,-1] = newMU
+
+# newCP = np.shape(newArray)[0]
+# parameters[2] = str(newCP)
+
+# name = "VCCN_XCAT_LegINF_plan08"
+# writeEgsinp(name, preamble, parameters, newArray, postamble) 
+
 #%% Finally save the cpKEY
-writename = os.path.join(cd,"TMLI_Files/MCFiles/","cpKey.npy") 
+writename = os.path.join(cd,"lowDRVMAT_Files/MCFiles/","cpKey.npy") 
 
 np.save(writename,cpkey)
 

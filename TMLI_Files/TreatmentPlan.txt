@@ -1,0 +1,9 @@
+iso, time(s), MU, timebetween(s)
+Chest,359.82,1283,120
+Head,259.64,1785,240
+Abdo1,179.91,649,6
+Abdo2,179.98,657,570
+Pelvis1,179.91,574,6
+Pelvis2,180.03,645,120
+LegSUP,26,466.2,30
+LegINF,22,432.8,40

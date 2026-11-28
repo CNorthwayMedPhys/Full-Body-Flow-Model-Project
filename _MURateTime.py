@@ -30,14 +30,14 @@ def nan_helper(y):
 #%%Load in all sheets
 
 cd = os.getcwd()
-excelfile = os.path.join(cd,'TMI_Files\\FieldTime Calcs.xlsx' )
+excelfile = os.path.join(cd,'lowDRVMAT_Files\\FieldTime Calcs.xlsx' )
 all_sheets = pd.read_excel(excelfile,sheet_name=None)
 
 
 #%% Load in treatment plan
-num_fields = 8
+num_fields = 6
 
-treatmentPlan = os.path.join(cd,"TMI_Files\\TreatmentPlan.txt")
+treatmentPlan = os.path.join(cd,"lowDRVMAT_Files\\TreatmentPlan.txt")
 fieldsArray = np.zeros([num_fields,2],dtype=object)
 with open(treatmentPlan, 'r') as x:
     for i in range(num_fields+1):
@@ -47,7 +47,7 @@ with open(treatmentPlan, 'r') as x:
                 fieldsArray[i-1,1] = float(line[1].strip())
 
 #%% Process VMAT files
-for iso in ["LegSUP","LegINF"]:#["Head","AbdoOne","Chest","PelvisOne","PelvisTwo","AbdoTwo","LegSUP","LegINF"]:
+for iso in ["Chest"]:#["Head","AbdoOne","Chest","PelvisOne","PelvisTwo","AbdoTwo"]:#,"LegSUP","LegINF"]:
 
 
     keys = [key for key in all_sheets if iso in key] 
@@ -79,6 +79,6 @@ for iso in ["LegSUP","LegINF"]:#["Head","AbdoOne","Chest","PelvisOne","PelvisTwo
 
     
     final_file = np.vstack((MU.T,MU_per_field.T,time.T))
-    writename = os.path.join(cd,'TMI_Files\\MUvsTimeArray',iso+".npy" )
+    writename = os.path.join(cd,'lowDRVMAT_Files\\MUvsTimeArray',iso+".npy" )
     np.save(writename,final_file)
 

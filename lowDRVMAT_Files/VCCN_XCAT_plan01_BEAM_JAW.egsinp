@@ -1,0 +1,62 @@
+True Beam Source 20 -- SYNCJAWS                                            #!GUI1.0
+AIR700ICRU
+0, 0, 0, 4, 0, 3, 1,  IWATCH ETC.
+1500000000, 579, 315, 999, 0, 0, 0, 0,  NCASE ETC.
+9, 21, 1, 0, 0, 0, 0, 0, 0, 0,  IQIN, ISOURCE + OPTIONS
+/home/mcqa/EGSnrc/EGS_HOME//BEAM_phspA/TrueBeam_v2_6X/TrueBeam_v2_6X.IAEAphsp
+0, 0, 0.7, 0.01, 0, 1, 2.0,  0 , ECUT,PCUT,IREJCT,ESAVE
+0, 0, 0, 0, 0,  PHOTON FORCING
+1, 3,  SCORING INPUT
+0,1
+0,  DOSE COMPONENTS
+27.3, Z TO FRONT FACE
+*********** start of CM SLABS with identifier gap  ***********
+30, RMAX
+First Slab
+1, NSLABS
+27.3, ZMIN
+0.01, 0.7, 0.01, 0, 0, 0.0
+AIR700ICRU
+*********** start of CM SYNCJAWS with identifier XY_Jaws  ***********
+30.0, RMAX
+Upper jaw-rotates about arc. Lower jaw- pivots about upper inside corner.
+2, 1, # PAIRED BARS OR JAWS, field type
+Y
+X
+/home/mcqa/MC/VC/VCCN_XCAT/01/VCCN_XCAT_plan01_JAW.sequence
+0.7, 0.01, 0, 0, 
+0.7, 0.01, 0, 0, 
+W700ICRU
+0.7, 0.01, 0, 0, 
+W700ICRU
+*********** start of CM SLABS with identifier air_gap  ***********
+30, RMAX
+another gap
+1, NSLABS
+44.9, ZMIN
+0.1, 0.7, 0.01, 0, 0, 0
+AIR700ICRU
+*********************end of all CMs*****************************
+ #########################
+ :Start MC Transport Parameter:
+ 
+ Global ECUT= 0.7
+ Global PCUT= 0.01
+ Global SMAX= 5
+ ESTEPE= 0.25
+ XIMAX= 0.5
+ Boundary crossing algorithm= PRESTA-I
+ Skin depth for BCA= 0
+ Electron-step algorithm= PRESTA-II
+ Spin effects= On
+ Brems angular sampling= Simple
+ Brems cross sections= BH
+ Bound Compton scattering= Off
+ Pair angular sampling= Simple
+ Photoelectron angular sampling= Off
+ Rayleigh scattering= Off
+ Atomic relaxations= Off
+ Electron impact ionization= Off
+ 
+ :Stop MC Transport Parameter:
+ #########################

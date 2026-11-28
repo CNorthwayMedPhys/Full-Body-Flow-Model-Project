@@ -48,10 +48,10 @@ def writeSeq(filename,sI,eI,muList, dataList):
             j += 1
     
     
-    preamble = filename + "  08"
+    preamble = filename + "  10"
     cpnumber = int(len(writeArray)/3)
 
-    writename = os.path.join(cd,"TMLI_Files/MCFiles/",filename + "_plan08_JAW.sequence")
+    writename = os.path.join(cd,"lowDRVMAT_files\\MCFiles\\",filename + "_plan10_JAW.sequence")
 
     with open(writename, 'w') as fid:
         fid.write(preamble)
@@ -67,10 +67,10 @@ def writeSeq(filename,sI,eI,muList, dataList):
 #%%
 cd = os.getcwd()
 
-filename = "TMLI_Files\MCFiles\VCCN_XCAT_plan01_JAW.sequence"
+filename = "lowDRVMAT_files\\MCFiles\\VCCN_XCAT_plan01_JAW.sequence"
 filepath = os.path.join(cd,filename)
 
-cpkeyname = "TMLI_Files\MCFiles\cpKey.npy"
+cpkeyname = "lowDRVMAT_files\\MCFiles\\cpKey.npy"
 cpKey = np.load(os.path.join(cd,cpkeyname))
 
 
@@ -102,42 +102,42 @@ eI = float(cpKey[1])
 muList, dataList = writeSeq(filename,sI,eI,muList, dataList)  
 
 #%%
-filename = "VCCN_XCAT_Abdo1"
+filename = "VCCN_XCAT_Abdo"
 sI = eI 
 eI = float(cpKey[2])
 
 muList, dataList = writeSeq(filename,sI,eI,muList, dataList)  
 
 #%%
-filename = "VCCN_XCAT_Abdo2"
+filename = "VCCN_XCAT_Pelvis"
 sI = eI 
 eI = float(cpKey[3])
 
 muList, dataList = writeSeq(filename,sI,eI,muList, dataList)  
 #%%
-filename = "VCCN_XCAT_Pelvis1"
+filename = "VCCN_XCAT_Knees"
 sI = eI 
 eI = float(cpKey[4])
 
 muList, dataList = writeSeq(filename,sI,eI,muList, dataList)         
 #%%
-filename = "VCCN_XCAT_Pelvis2"
-sI = eI 
-eI = float(cpKey[5])
-
-muList, dataList = writeSeq(filename,sI,eI,muList, dataList)         
-#%%
-filename = "VCCN_XCAT_LegSUP"
-sI = eI 
-eI = float(cpKey[6])
-
-muList, dataList = writeSeq(filename,sI,eI,muList, dataList)         
-
-#%%
-filename = "VCCN_XCAT_LegINF"
+filename = "VCCN_XCAT_Feet"
 sI = eI 
 eI = 1
 
-muList, dataList = writeSeq(filename,sI,eI,muList, dataList) 
+muList, dataList = writeSeq(filename,sI,eI,muList, dataList)         
+#%%
+# filename = "VCCN_XCAT_LegSUP"
+# sI = eI 
+# eI = float(cpKey[6])
+
+# muList, dataList = writeSeq(filename,sI,eI,muList, dataList)         
+
+# #%%
+# filename = "VCCN_XCAT_LegINF"
+# sI = eI 
+# eI = 1
+
+# muList, dataList = writeSeq(filename,sI,eI,muList, dataList) 
     
 

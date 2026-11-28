@@ -32,7 +32,7 @@ cd = os.getcwd()
 dose_folder = "allVMAT_Files\\4DDoseData\\"
 mapping_folder = "allVMAT_Files\\VOIMappingArrays\\"
 compartment_folder = "allVMAT_Files\\CompartmentData\\"
-treatmentplan = "allVMAT_Files\\TreatmentPlan_NoGaps.txt"
+treatmentplan = "allVMAT_Files\\TreatmentPlan.txt"
 
 
 #%% Utility functions
@@ -885,10 +885,12 @@ class Network (object):
 #Load in treatment plan
 dfTreatmentPlan = readTreatmentPlan(treatmentplan)    
 
-dstArray = np.arange(0.025,1.025,0.025)#Dose sampling time step size (s)
+dstArray = np.round(np.linspace(0.025,1,num=40,endpoint=True), decimals=3)#Dose sampling time step size (s)
 results_array = np.zeros([40,2])
-j= 0
-for dst in dstArray:
+dstArray = dstArray[::-1]
+
+for j in range(38,len(dstArray[::-1])):
+    dst = dstArray[j]
 
     #Construct and intialize the network
     nt = Network(dt, BV_num)
@@ -917,9 +919,8 @@ for dst in dstArray:
     print(np.mean(BV_data))
     results_array[j,0] = np.mean(BV_data)
     results_array[j,1] = np.std(BV_data)
-    j+=1
     print(j)
-    np.save(os.path.join(cd,"allVMAT_dstSize.npy"),results_array)
+    np.save(os.path.join(cd,"allVMAT_dstSize_part3.npy"),results_array)
       
         
 # dsts = np.arange(0.025,1.025,0.025) #Dose sample time step size (s)

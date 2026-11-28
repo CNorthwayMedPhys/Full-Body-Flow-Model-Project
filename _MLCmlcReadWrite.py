@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 """
 Created on Fri May 22 14:54:38 2026
@@ -29,7 +30,7 @@ def writeMlc(filename,sI,eI,lines):
                 break
     
     muArray = normalizeMU(np.array(muArray))
-    writename = os.path.join(cd,"TMLI_Files/MCFiles/",filename + "_plan08.mlc")
+    writename = os.path.join(cd,"lowDRVMAT_Files//MCFiles//",filename + "_plan10.mlc")
     with open(writename, 'w') as fid:
         for i in range(5):
             fid.write(preamble[i])
@@ -53,10 +54,10 @@ def writeMlc(filename,sI,eI,lines):
 #%%
 cd = os.getcwd()
 
-filename = "TMLI_Files\MCFiles\VCCN_XCAT_plan01.mlc"
+filename = "lowDRVMAT_Files//MCFiles//VCCN_XCAT_plan01.mlc"
 filepath = os.path.join(cd,filename)
 
-cpkeyname = "TMLI_Files\MCFiles\cpKey.npy"
+cpkeyname = "lowDRVMAT_Files//MCFiles//cpKey.npy"
 cpKey = np.load(os.path.join(cd,cpkeyname))
 
 
@@ -79,41 +80,41 @@ eI = float(cpKey[1])
 lines = writeMlc(filename,sI,eI,lines)
 
 #%%
-filename = "VCCN_XCAT_Abdo1"
+filename = "VCCN_XCAT_Abdomen"
 sI = eI 
 eI = float(cpKey[2])
 
 lines = writeMlc(filename,sI,eI,lines)
 
 #%%
-filename = "VCCN_XCAT_Abdo2"
+filename = "VCCN_XCAT_Pelvis"
 sI = eI 
 eI = float(cpKey[3])
 
 lines = writeMlc(filename,sI,eI,lines)
 #%%
-filename = "VCCN_XCAT_Pelvis1"
+filename = "VCCN_XCAT_Knees"
 sI = eI 
 eI = float(cpKey[4])
 
 lines = writeMlc(filename,sI,eI,lines) 
 #%%
-filename = "VCCN_XCAT_Pelvis2"
-sI = eI 
-eI = float(cpKey[5])
-
-lines = writeMlc(filename,sI,eI,lines) 
-#%%
-filename = "VCCN_XCAT_LegSUP"
-sI = eI 
-eI = float(cpKey[6])
-
-lines = writeMlc(filename,sI,eI,lines)      
-
-#%%
-filename = "VCCN_XCAT_LegINF"
+filename = "VCCN_XCAT_Feet"
 sI = eI 
 eI = 1
 
-lines = writeMlc(filename,sI,eI,lines)
+lines = writeMlc(filename,sI,eI,lines) 
+# #%%
+# filename = "VCCN_XCAT_LegSUP"
+# sI = eI 
+# eI = float(cpKey[6])
+
+# lines = writeMlc(filename,sI,eI,lines)      
+
+# #%%
+# filename = "VCCN_XCAT_LegINF"
+# sI = eI 
+# eI = 1
+
+# lines = writeMlc(filename,sI,eI,lines)
 
