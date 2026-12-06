@@ -177,7 +177,7 @@ fig.text(
 )
 fig.text(
     0.5, 0.92,
-    'Sweeping Co-60 TBI',
+    'Swept Co-60 TBI',
     ha='center',
     fontsize=20
 )  
@@ -281,7 +281,7 @@ img1 = fig_to_img(fig)
 img2 = fig_to_img(fig2)
 
 img1.show()
-img2.show()
+#img2.show()
 
 # 2. Create a blank canvas wide enough for both
 total_width = img1.width + img2.width
@@ -294,7 +294,7 @@ combined.paste(img2, (img1.width, 0))
 
 # Save or display
 #combined.save("side_by_side.png")
-combined.show()
+#combined.show()
 #%% Calculate Mean and Std
 print('Percentage of Dose to BV compared to Dose to Rx point')
 print("For Sweeping:")

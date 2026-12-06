@@ -287,7 +287,7 @@ for orientation in["AP","PA"]:
     
        
             
-            print(sub_files) 
+            #print(sub_files) 
     #%% Generate Mass Array
         massArray = np.zeros_like(E_array)
         
@@ -309,24 +309,13 @@ for orientation in["AP","PA"]:
         
         #Sum across VOIs
         doseArray = np.nan_to_num(doseArray)
-        doseArray = np.sum(doseArray, axis = 1)
+        doseArray = np.mean(doseArray, axis = 1)
         doseArray = doseArray * 1/60 * 1.22E15 #dose rate
         print(orientation)
         print(VOI)
         print(np.nanmean(doseArray))
-        #I want the max without the outliers
-        data= doseArray
-        q1, q3 = np.percentile(data, [25, 75])
-        iqr = q3 - q1
-        upper_bound = q3 + (1.5 * iqr)
-
-        max_without_outliers = data[data <= upper_bound].max()
         print(np.nanmax(doseArray))
-        print(print(max_without_outliers))
-        
-        #Try the same for the mean
-        mean_without_outliers = data[data <= upper_bound].mean()
-        print(mean_without_outliers) 
+
         
         
         # finalArray = np.zeros([np.size(timeArray)+1, np.size(voiArray)+1]) 

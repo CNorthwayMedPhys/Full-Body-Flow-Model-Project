@@ -286,8 +286,9 @@ img3 = fig_to_img(fig3)
 
 images = [img1, img2, img3]
 
-for img in images:
-    img.show()
+# img1.show()
+#img2.show()
+#img3.show()
 # 2. Resize all images to match the first image's height (keeps aspect ratio)
 target_height = images[0].height
 resized_images = []
