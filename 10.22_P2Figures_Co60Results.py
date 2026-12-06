@@ -11,6 +11,7 @@ import pydicom
 import os
 import seaborn as sns
 from scipy.stats import norm
+plt.style.use('ggplot')
 
 rng = np.random.default_rng()
 

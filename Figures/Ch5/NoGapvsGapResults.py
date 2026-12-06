@@ -48,7 +48,7 @@ counts, bin_edges = np.histogram(Gap, bins=bins)
 dvh_counts = np.cumsum(counts[::-1])[::-1]
 dvh_volume_percentGap = (dvh_counts / len(Gap)) * 100
 bin_centers = 0.5 * (bin_edges[:-1] + bin_edges[1:])
-axs[0,1].plot(bin_centers, dvh_volume_percentGap, linewidth=1, color='black', label='Including beam-off time')
+axs[0,1].plot(bin_centers, dvh_volume_percentGap, linewidth=1, color='dimgrey', label='Including beam-off time')
 
 # Compute histogram counts for noGap data
 bins = np.linspace(0, np.max(Gap), 100)
@@ -56,7 +56,7 @@ counts, bin_edges = np.histogram(noGap, bins=bins)
 dvh_counts = np.cumsum(counts[::-1])[::-1]
 dvh_volume_percentnoGap = (dvh_counts / len(Gap)) * 100
 bin_centers = 0.5 * (bin_edges[:-1] + bin_edges[1:])
-axs[0,1].plot(bin_centers, dvh_volume_percentnoGap, linewidth=1, linestyle = '--', color='black', label='Excluding beam-off time')
+axs[0,1].plot(bin_centers, dvh_volume_percentnoGap, linewidth=1, linestyle=(0, (4, 2)), color='black', label='Excluding beam-off time')
 
 ax2 = axs[0,1].twinx()
 diff = dvh_volume_percentGap - dvh_volume_percentnoGap
@@ -90,7 +90,7 @@ counts, bin_edges = np.histogram(Gap, bins=bins)
 dvh_counts = np.cumsum(counts[::-1])[::-1]
 dvh_volume_percentGap = (dvh_counts / len(Gap)) * 100
 bin_centers = 0.5 * (bin_edges[:-1] + bin_edges[1:])
-axs[1,1].plot(bin_centers, dvh_volume_percentGap, linewidth=1, color='black', label='Including beam-off time')
+axs[1,1].plot(bin_centers, dvh_volume_percentGap, linewidth=1, color='dimgrey', label='Including beam-off time')
 
 # Compute histogram counts for noGap data
 bins = np.linspace(0, np.max(Gap), 100)
@@ -98,7 +98,7 @@ counts, bin_edges = np.histogram(noGap, bins=bins)
 dvh_counts = np.cumsum(counts[::-1])[::-1]
 dvh_volume_percentnoGap = (dvh_counts / len(Gap)) * 100
 bin_centers = 0.5 * (bin_edges[:-1] + bin_edges[1:])
-axs[1,1].plot(bin_centers, dvh_volume_percentnoGap, linewidth=1, linestyle = '--', color='black', label='Excluding beam-off time')
+axs[1,1].plot(bin_centers, dvh_volume_percentnoGap, linewidth=1,linestyle=(0, (4, 2)), color='black', label='Excluding beam-off time')
 plt.legend()
 
 ax2 = axs[1,1].twinx()
@@ -136,7 +136,7 @@ counts, bin_edges = np.histogram(Gap, bins=bins)
 dvh_counts = np.cumsum(counts[::-1])[::-1]
 dvh_volume_percentGap = (dvh_counts / len(Gap)) * 100
 bin_centers = 0.5 * (bin_edges[:-1] + bin_edges[1:])
-axs[0,0].plot(bin_centers, dvh_volume_percentGap, linewidth=1, color='black', label='Including beam-off time')
+axs[0,0].plot(bin_centers, dvh_volume_percentGap, linewidth=1, color='dimgrey', label='Including beam-off time')
 
 # Compute histogram counts for noGap data
 bins = np.linspace(0, np.max(Gap), 100)
@@ -144,7 +144,7 @@ counts, bin_edges = np.histogram(noGap, bins=bins)
 dvh_counts = np.cumsum(counts[::-1])[::-1]
 dvh_volume_percentnoGap = (dvh_counts / len(Gap)) * 100
 bin_centers = 0.5 * (bin_edges[:-1] + bin_edges[1:])
-axs[0,0].plot(bin_centers, dvh_volume_percentnoGap, linewidth=1, linestyle = '--', color='black', label='Excluding beam-off time')
+axs[0,0].plot(bin_centers, dvh_volume_percentnoGap, linewidth=1,linestyle=(0, (4, 2)), color='black', label='Excluding beam-off time')
 axs[0,0].set_xlim((1.5,2.3))
 
 ax2 = axs[0,0].twinx()
@@ -173,7 +173,7 @@ dvh_volume_percentGap = (dvh_counts / len(Gap)) * 100
 bin_centers = 0.5 * (bin_edges[:-1] + bin_edges[1:])
 bin_centers = np.append(bin_centers, [12.5,13])
 dvh_volume_percentGap = np.append(dvh_volume_percentGap, [0,0])
-axs[1,0].plot(bin_centers, dvh_volume_percentGap, linewidth=1, color='black', label='Including beam-off time')
+axs[1,0].plot(bin_centers, dvh_volume_percentGap, linewidth=1, color='dimgrey', label='Including beam-off time')
 
 # Compute histogram counts for noGap data
 bins = np.linspace(0, np.max(Gap), 100)
@@ -183,7 +183,7 @@ dvh_volume_percentnoGap = (dvh_counts / len(Gap)) * 100
 bin_centers = 0.5 * (bin_edges[:-1] + bin_edges[1:])
 bin_centers = np.append(bin_centers, [12.5,13])
 dvh_volume_percentnoGap = np.append(dvh_volume_percentnoGap, [0,0])
-axs[1,0].plot(bin_centers, dvh_volume_percentnoGap, linewidth=1, linestyle = '--', color='black', label='Excluding beam-off time')
+axs[1,0].plot(bin_centers, dvh_volume_percentnoGap, linewidth=1, linestyle=(0, (4, 2)), color='black', label='Excluding beam-off time')
 
 
 ax2 = axs[1,0].twinx()
@@ -213,7 +213,10 @@ axs[0, 0].set_title("1Fx Sweeping Co60")
 axs[0,1].set_title("1Fx all VMAT")
 axs[1, 0].set_title("6Fx Sweeping Co60")
 axs[1, 1].set_title("6Fx all VMAT")
-
+axs[0,0].set_facecolor('#F7F7F7')
+axs[0,1].set_facecolor('#F7F7F7')
+axs[1,0].set_facecolor('#F7F7F7')
+axs[1,1].set_facecolor('#F7F7F7')
 
 
 plt.show()

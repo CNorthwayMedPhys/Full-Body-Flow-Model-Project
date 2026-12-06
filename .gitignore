@@ -41,3 +41,4 @@ XCAT_AP_15E9_relbin.npy
 *.3ddose
 VMAT_Files/MCFiles/
 *.zip
+*.pkl

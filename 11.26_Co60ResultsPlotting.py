@@ -119,12 +119,23 @@ for i, word in enumerate(frac):
     # mean value as a reference
     mean = subset['Dose'].mean()
     axs[i].scatter([mean], [1], color='black', s=10)
+    
+    #
+    
   # display word on left
     axs[i].text(
         1.4, 0.35,
         word.upper(),
         ha='left',
         fontsize=10
+    )
+    #Calcualte and display the HI for every fraction
+    HI = calculate_HI(subset['Dose'])
+    axs[i].text(
+        2.2, 0.35,
+        'HI = '+str(np.round(HI,decimals=2)),
+        ha='left',
+        fontsize=15
     )
 #     # global mean reference line
     global_mean = df['Dose'].mean()
@@ -134,6 +145,11 @@ for i, word in enumerate(frac):
 #     #axs[i].set_ylim(0, 0.001)
     axs[i].set_ylabel('')
     axs[i].set_axis_off()
+    
+    #I want to calculate the HI for all fractions
+    
+    
+    
     if i == 5:
         values = [1.4,1.6,1.8,2.0,2.2,2.4,]
         for value in values:
@@ -174,7 +190,7 @@ frac = ['Fraction 1','Fraction 2','Fraction 3','Fraction 4','Fraction 5','Fracti
 
 ngroups = 6    # Dynamically calculate the number of rows in the chart.
 
-bandwidth = 1      
+bandwidth = 1     
 
 fig2, axs = plt.subplots(nrows=ngroups, ncols=1, figsize=(8, 10))
 axs = axs.flatten() # needed to access each individual axis    
@@ -203,6 +219,16 @@ for i, word in enumerate(frac):
         ha='left',
         fontsize=10
     )
+    #Calcualte and display the HI for every fraction
+    HI = calculate_HI(subset['Dose'])
+    axs[i].text(
+        2.6, 0.35,
+        'HI = '+str(np.round(HI,decimals=2)),
+        ha='left',
+        fontsize=15
+    )    
+
+    
 #     # global mean reference line
     global_mean = df['Dose'].mean()
     axs[i].axvline(global_mean, color='#525252', linestyle='--')
@@ -253,6 +279,9 @@ def fig_to_img(fig):
 
 img1 = fig_to_img(fig)
 img2 = fig_to_img(fig2)
+
+img1.show()
+img2.show()
 
 # 2. Create a blank canvas wide enough for both
 total_width = img1.width + img2.width
