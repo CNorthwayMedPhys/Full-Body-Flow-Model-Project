@@ -885,7 +885,7 @@ class Network (object):
 #Load in treatment plan
 dfTreatmentPlan = readTreatmentPlan(treatmentplan)    
 
-binSizeArray = [0.25]#[0.025,0.05,0.075.0.1]#,1]#Dose sampling time step size (s) [0.025,0.05,0.075,0.1,
+binSizeArray = [0.75]#[0.025,0.05,0.075.0.1,0.25]#,1]#Dose sampling time step size (s) [0.025,0.05,0.075,0.1,
 
 j= 0
 for binSize in binSizeArray:

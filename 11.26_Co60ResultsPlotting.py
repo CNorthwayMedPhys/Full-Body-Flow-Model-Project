@@ -264,7 +264,7 @@ fig2.text(
 )
 fig2.text(
     0.5, 0.92,
-    'Static Co-60 TBI',
+    'Stationary Co-60 TBI',
     ha='center',
     fontsize=20
 )  
@@ -280,8 +280,8 @@ def fig_to_img(fig):
 img1 = fig_to_img(fig)
 img2 = fig_to_img(fig2)
 
-img1.show()
-#img2.show()
+#img1.show()
+img2.show()
 
 # 2. Create a blank canvas wide enough for both
 total_width = img1.width + img2.width

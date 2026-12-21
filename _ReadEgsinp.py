@@ -94,7 +94,7 @@ for line in controlPoints:
 
 #%% First seperate iso1
 sI = 0
-eI = 364
+eI = 36
 
 head1Array = controlArray[sI:eI,:]
 cpkey.append(head1Array[-1,-1])
@@ -111,7 +111,7 @@ writeEgsinp(name, preamble, parameters, head1Array, postamble)
 
 #%% Arcs around the chest
 sI = eI
-eI = 1092
+eI = 764
 
 newArray = controlArray[sI:eI,:]
 cpkey.append(newArray[-1,-1])
@@ -127,7 +127,7 @@ writeEgsinp(name, preamble, parameters, newArray, postamble)
 
 #%% 4 Arcs around the Abdomen
 sI = eI
-eI = 1638
+eI = 777
 
 newArray = controlArray[sI:eI,:]
 cpkey.append(newArray[-1,-1])
@@ -143,7 +143,7 @@ writeEgsinp(name, preamble, parameters, newArray, postamble)
 
 #%% 4 Arcs around the Pelvis
 sI = eI
-eI = 2184
+eI = 888
 
 newArray = controlArray[sI:eI,:]
 cpkey.append(newArray[-1,-1])
@@ -159,7 +159,7 @@ writeEgsinp(name, preamble, parameters, newArray, postamble)
 
 #%%Knee Field
 sI = eI
-eI = 2548
+eI = 999
 
 newArray = controlArray[sI:eI,:]
 cpkey.append(newArray[-1,-1])

@@ -190,8 +190,8 @@ egsphantfile = os.path.join(cd,'CN_XCAT.egsphant')
 egsvoifile = os.path.join(cd,"VMAT_Files\\VOI_Files")
 #MUtimeloc = os.path.join(cd,"VMAT_Files\\MUvsTimeArray")
 
-rxTime= 6.81 *60 #s
-step_size = 1 #s 
+rxTime= 6.81 * 60 #s
+step_size = 2 #s 
 
 
 #%%Read in egsphant
@@ -203,8 +203,8 @@ egsphantom = readEgsphant(egsphantfile)
 
 #%%Read number of VOI
 for orientation in["AP","PA"]:
-    for VOI in ["26","27"]:
-    
+    for VOI in ["27"]:
+        timeArray = np.arange(0,rxTime + step_size, step_size)
         voiArray = []
         egsvoifile = os.path.join(cd,"VMAT_Files\\VOI_Files",VOI+".egsvoi")
         with open(egsvoifile) as x:
@@ -213,25 +213,16 @@ for orientation in["AP","PA"]:
                 voiArray.append(int(x.readline()))
         voiArray = np.array(voiArray)        
         
-        
+        filename = "XCAT_"+orientation
         #%% Process isos 
         
             
         
-        #Determine number of time intervals
-        timeArray = np.arange(0,rxTime + step_size, step_size)
-    
-        #Create empty aray
-        E_array = np.zeros([len(timeArray),len(voiArray)],dtype= 'f')
-        uE_array = np.zeros([len(timeArray),len(voiArray)], dtype= 'f')
+        ##Create empty aray
+        E_array = np.zeros([len(timeArray), 210000])
         ainflu_sum = 0
         
-        filename = 'XCAT_'+orientation
-        #muTime = np.load(os.path.join(MUtimeloc,fieldname+".npy" ))
-        voiArray = []   
-             
         for sub_files in range(1,num_files+1):
-        
             headerfile = os.path.join(cd,filePath,orientation,VOI+"RawData",filename +"_w" + str(sub_files) + '.edepheader')
             datafile = os.path.join(cd,filePath,orientation,VOI+"RawData",filename +"_w" + str(sub_files) + '.edepdat')
             ainflufile = os.path.join(cd,filePath,orientation,VOI+"RawData",filename +"_w" + str(sub_files) + '.ainflu')
@@ -243,7 +234,7 @@ for orientation in["AP","PA"]:
             
             #%%Create array of for all interactions 
             eventArray = np.zeros((4, len(data)))
-        
+            
             #for each incident particle in header, write particle with MU tag
             j = 0
             for i in range(len(header)):
@@ -261,72 +252,73 @@ for orientation in["AP","PA"]:
             ind = np.argsort(eventArray[2,:])
             eventArray = eventArray[:,ind]
             
-        
             #Converting treatment time to seconds
             eventArray[2,:] = eventArray[2,:] * rxTime #s
             
-            #Round to stepsizes
             for j in range(np.size(eventArray, axis = 1)):
                  new_value = round(eventArray[2,j] / step_size)*step_size
                  eventArray[2,j] = new_value
-    
-    
-    #%% Fill E_Array
-    
         
+        
+            
+
+        
+        
+            
+#%% Fill E_Array
             for i in range(np.size(eventArray, axis = 1)):
                 VOI_value = eventArray[1,i]
-                if VOI_value in  voiArray:
+                if VOI_value in voiArray:
                     voiIndex = np.where(voiArray == eventArray[1,i])[0][0]
+                    timeIndex = np.where(timeArray == eventArray[2,i])[0][0]
+                    E_array[timeIndex,voiIndex] = E_array[timeIndex,voiIndex] + eventArray[0,i]
                 else:
                     voiArray = np.append(voiArray,VOI_value)
                     voiIndex = np.where(voiArray == eventArray[1,i])[0][0]
                     timeIndex = np.where(timeArray == eventArray[2,i])[0][0]
                     E_array[timeIndex,voiIndex] = E_array[timeIndex,voiIndex] + eventArray[0,i]
-                    uE_array[timeIndex,voiIndex] = uE_array[timeIndex,voiIndex] + eventArray[0,i]**2
-    
-       
-            
-            #print(sub_files) 
-    #%% Generate Mass Array
+ 
+           
+                
+        E_array = E_array[:, ~np.all(E_array == 0, axis=0)] 
+        #%% Generate Mass Array
         massArray = np.zeros_like(E_array)
         
-        for i in range(np.size(voiArray)):
+        for i in range(0,1):
             location = voiArray[i]
             x_ind = int((location-1) % xdim)
             y_ind = int(((location-1) //xdim) % ydim)
             z_ind = int(((location-1)//xdim) // ydim)
             voxelVolume = (xbnds[x_ind+1]-xbnds[x_ind])*(ybnds[y_ind+1]-ybnds[y_ind])*(zbnds[z_ind+1]-zbnds[z_ind]) #cm^3
-            voxelDensity = egsphantom.densityArray[x_ind,y_ind,z_ind] #g/cm
+            voxelDensity = 0.3 #g/cm
             voxelMass = voxelDensity * voxelVolume # g
-            massArray[:,i] = voxelMass
-        
-    
-    
+            massArray = voxelMass
+            
         #%% Convert from E to dose
-        doseArray = (1.602E-10 * E_array) / (massArray * ainflu_sum)    
-        unCertArray = (1/E_array)*np.sqrt((ainflu_sum/(ainflu_sum-1))*(uE_array - (E_array**2/ainflu_sum)))
+        doseArray = (1.602E-10 * E_array) / (massArray * ainflu_sum)
+        DoseArray = doseArray * 1.22E15  #Gy/particle 
         
-        #Sum across VOIs
-        doseArray = np.nan_to_num(doseArray)
-        doseArray = np.mean(doseArray, axis = 1)
-        doseArray = doseArray * 1/60 * 1.22E15 #dose rate
+        avgSpace = np.mean(DoseArray, axis=1, where=(DoseArray != 0))
+        avgSpace = np.nan_to_num(avgSpace)
+        avgDR = avgSpace/(step_size/60) * 100
         print(orientation)
-        print(VOI)
-        print(np.nanmean(doseArray))
-        print(np.nanmax(doseArray))
+        #print(str(np.mean(avgDR)) + " cGy")
+        #print(str(np.max(avgDR)) + " cGy")
+        plt.plot(avgDR)
+        q1, q3 = np.percentile(avgSpace, [25, 75])
+        iqr = q3 - q1
 
+        lower_bound = q1 - 1.5 * iqr
+        upper_bound = q3 + 1.5 * iqr
         
-        
-        # finalArray = np.zeros([np.size(timeArray)+1, np.size(voiArray)+1]) 
-        # finalArray[1:,0] = timeArray
-        # finalArray[0,1:] = voiArray
-        #finalArray[1:,1:] = doseArray 
-        
-        
-        
-        
-        
+        filtered_data = avgSpace[(avgSpace >= lower_bound) & (avgSpace <= upper_bound)]
+        clean_mean = np.mean(filtered_data)
+        clean_max = np.max(filtered_data)
+        #print(clean_max)
+        #print(np.percentile(avgDR, 90))
+        print(orientation)
+        print(np.percentile(avgDR, 80))
+        #print(np.percentile(avgDR, 70))
         #arrayname = os.path.join(cd,"lowDRVMAT_Files\\4DDoseData\\" +fieldname+"_Vessel.npy")
         #np.save(arrayname,finalArray)
         #del finalArray

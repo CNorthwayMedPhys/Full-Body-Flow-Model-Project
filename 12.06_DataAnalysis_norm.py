@@ -28,7 +28,7 @@ df_sum = pd.read_pickle("SummedDoseResultsDataFrame.pkl")
 
 #%% I want to write results into a text file instead printing into the terminal
 
-Modality = ["Stationary Co-60","Swept Co-60", "VMAT", "TMI","TMLI"]
+Modality = ["Stationary Co-60","Swept Co-60", "VMAT", "allVMAT", "TMI","TMLI"]#, "lowDRVMAT"]
 Movement = ["Circulating", "Static"]
 Fracs = ["Fraction 1", "Fraction 2", "Fraction 3", "Fraction 4", "Fraction 5", "Fraction 6"]
 
@@ -51,14 +51,14 @@ with open("DataAnalysisResults_Norm.txt", "w", encoding="utf-8") as f:
                 doseData = subset["Dose"].to_numpy() * 100 / rx   
                 f.write(f" Mean \u00b1 std = {np.mean(doseData):.2f} \u00b1 {np.std(doseData):.2f} \n")
                 f.write(f" HI = {calculate_HI(doseData):.2f}\n")
-                f.write(f" D95 = {np.percentile(doseData,95):.2f}\n")
+                f.write(f" D95 = {np.percentile(doseData,5):.2f}\n")
             sum_subset = df_sum[df_sum["Modality"]==modality]
             sum_subset = sum_subset[sum_subset["Motion"]==movement]
             doseData = sum_subset["Dose"].to_numpy() * 100 /( rx *6)
             f.write("for SUMMED Fraction \n")
             f.write(f" Mean \u00b1 std = {np.mean(doseData):.2f} \u00b1 {np.std(doseData):.2f} \n")
             f.write(f" HI = {calculate_HI(doseData):.2f}\n")
-            f.write(f" D95 = {np.percentile(doseData,95):.2f}\n")
+            f.write(f" D95 = {np.percentile(doseData,5):.2f}\n")
     
     
     

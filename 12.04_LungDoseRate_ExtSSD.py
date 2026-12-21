@@ -212,9 +212,9 @@ for orientation in ["AP","PA"]:
         timeArray = np.arange(0,rxTime + step_size, step_size)
         
         #Create empty aray
-        E_array = np.zeros([len(timeArray)])
+        E_array = np.zeros([len(timeArray), len(voiArray)])
         ainflu_sum = 0
-        
+        voiArray = []
         for sub_files in range(1,num_files+1):
             headerfile = os.path.join(cd,filePath,filename +"_w" + str(sub_files) + '.edepheader')
             datafile = os.path.join(cd,filePath,filename +"_w" + str(sub_files) + '.edepdat')
@@ -258,14 +258,22 @@ for orientation in ["AP","PA"]:
         
         
             
-        #%% Fill E_Array
+#%% Fill E_Array
             for i in range(np.size(eventArray, axis = 1)):
-                timeIndex = np.where(timeArray == eventArray[2,i])[0][0]
-                E_array[timeIndex] = E_array[timeIndex] + eventArray[0,i]
+                VOI_value = eventArray[1,i]
+                if VOI_value in  voiArray:
+                    voiIndex = np.where(voiArray == eventArray[1,i])[0][0]
+                    timeIndex = np.where(timeArray == eventArray[2,i])[0][0]
+                    E_array[timeIndex,voiIndex] = E_array[timeIndex,voiIndex] + eventArray[0,i]
+                else:
+                    voiArray = np.append(voiArray,VOI_value)
+                    voiIndex = np.where(voiArray == eventArray[1,i])[0][0]
+                    timeIndex = np.where(timeArray == eventArray[2,i])[0][0]
+                    E_array[timeIndex,voiIndex] = E_array[timeIndex,voiIndex] + eventArray[0,i]
  
            
                 
-            print(sub_files) 
+             
         #%% Generate Mass Array
         massArray = np.zeros_like(E_array)
         
@@ -281,8 +289,13 @@ for orientation in ["AP","PA"]:
             
         #%% Convert from E to dose
         doseArray = (1.602E-10 * E_array) / (massArray * ainflu_sum)
+        DoseArray = doseArray * 1.02E15
+
+        avgSpace = np.mean(DoseArray, axis=1, where=(DoseArray != 0))
+        avgSpace = np.nan_to_num(avgSpace)
+        avgDR = avgSpace/(step_size/60) * 100
         print(orientation)
-        print(np.mean(doseArray) * 1.02E15 * 0.5/60) #Gy/particle * particle /min * s
+        print(np.mean(avgDR) + " cGy")
 
         
 

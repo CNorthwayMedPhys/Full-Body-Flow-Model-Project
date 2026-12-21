@@ -1,291 +1,349 @@
-2026-12-06 13:45:46.427917
+2026-12-17 13:35:55.272020
 For modality: Stationary Co-60 with BVs Circulating
 for Fraction 1
  Mean ± std = 111.60 ± 7.04 
  HI = 0.26
- D95 = 123.75
+ D95 = 101.06
 for Fraction 2
  Mean ± std = 111.62 ± 7.07 
  HI = 0.26
- D95 = 124.09
+ D95 = 100.98
 for Fraction 3
  Mean ± std = 111.59 ± 7.10 
  HI = 0.26
- D95 = 124.21
+ D95 = 100.84
 for Fraction 4
  Mean ± std = 111.52 ± 6.96 
  HI = 0.26
- D95 = 123.78
+ D95 = 101.14
 for Fraction 5
  Mean ± std = 111.60 ± 7.06 
  HI = 0.26
- D95 = 123.98
+ D95 = 100.88
 for Fraction 6
  Mean ± std = 111.56 ± 7.01 
  HI = 0.26
- D95 = 124.07
+ D95 = 101.04
 for SUMMED Fraction 
- Mean ± std = 111.58 ± 2.86 
+ Mean ± std = 111.58 ± 2.90 
  HI = 0.11
- D95 = 116.39
+ D95 = 106.95
 For modality: Stationary Co-60 with BVs Static
 for Fraction 1
  Mean ± std = 99.47 ± 12.68 
  HI = 0.55
- D95 = 121.79
+ D95 = 80.11
 for Fraction 2
  Mean ± std = 99.74 ± 12.59 
  HI = 0.54
- D95 = 122.00
+ D95 = 80.97
 for Fraction 3
  Mean ± std = 99.62 ± 12.48 
  HI = 0.55
- D95 = 122.01
+ D95 = 80.56
 for Fraction 4
  Mean ± std = 99.57 ± 12.74 
  HI = 0.54
- D95 = 121.52
+ D95 = 80.42
 for Fraction 5
  Mean ± std = 99.61 ± 12.41 
  HI = 0.54
- D95 = 121.31
+ D95 = 80.75
 for Fraction 6
  Mean ± std = 99.84 ± 12.65 
  HI = 0.54
- D95 = 122.48
+ D95 = 80.79
 for SUMMED Fraction 
- Mean ± std = 99.64 ± 5.14 
+ Mean ± std = 99.64 ± 5.15 
  HI = 0.21
- D95 = 107.98
+ D95 = 91.52
 For modality: Swept Co-60 with BVs Circulating
 for Fraction 1
  Mean ± std = 82.16 ± 5.29 
  HI = 0.26
- D95 = 90.72
+ D95 = 73.31
 for Fraction 2
  Mean ± std = 82.11 ± 5.36 
  HI = 0.26
- D95 = 90.69
+ D95 = 73.02
 for Fraction 3
  Mean ± std = 82.21 ± 5.25 
  HI = 0.26
- D95 = 90.67
+ D95 = 73.45
 for Fraction 4
  Mean ± std = 82.19 ± 5.34 
  HI = 0.27
- D95 = 90.77
+ D95 = 73.24
 for Fraction 5
  Mean ± std = 82.23 ± 5.33 
  HI = 0.27
- D95 = 90.84
+ D95 = 73.28
 for Fraction 6
  Mean ± std = 82.22 ± 5.25 
  HI = 0.26
- D95 = 90.73
+ D95 = 73.35
 for SUMMED Fraction 
- Mean ± std = 82.19 ± 2.18 
+ Mean ± std = 82.19 ± 2.17 
  HI = 0.11
- D95 = 85.69
+ D95 = 78.63
 For modality: Swept Co-60 with BVs Static
 for Fraction 1
  Mean ± std = 91.45 ± 6.12 
  HI = 0.28
- D95 = 101.81
+ D95 = 82.79
 for Fraction 2
  Mean ± std = 91.47 ± 6.02 
  HI = 0.27
- D95 = 101.56
+ D95 = 82.93
 for Fraction 3
  Mean ± std = 91.41 ± 5.96 
  HI = 0.27
- D95 = 101.56
+ D95 = 82.86
 for Fraction 4
  Mean ± std = 91.39 ± 5.98 
  HI = 0.27
- D95 = 101.63
+ D95 = 82.84
 for Fraction 5
  Mean ± std = 91.39 ± 5.99 
  HI = 0.27
- D95 = 101.38
+ D95 = 82.73
 for Fraction 6
  Mean ± std = 91.44 ± 6.15 
  HI = 0.28
- D95 = 102.10
+ D95 = 82.67
 for SUMMED Fraction 
- Mean ± std = 91.43 ± 2.46 
+ Mean ± std = 91.43 ± 2.44 
  HI = 0.11
- D95 = 95.65
+ D95 = 87.65
 For modality: VMAT with BVs Circulating
 for Fraction 1
- Mean ± std = 95.92 ± 26.51 
- HI = 1.15
- D95 = 143.13
+ Mean ± std = 82.49 ± 23.79 
+ HI = 1.20
+ D95 = 46.66
 for Fraction 2
- Mean ± std = 95.58 ± 26.30 
- HI = 1.13
- D95 = 143.07
+ Mean ± std = 82.30 ± 23.38 
+ HI = 1.17
+ D95 = 47.01
 for Fraction 3
- Mean ± std = 95.78 ± 26.09 
- HI = 1.12
- D95 = 142.01
+ Mean ± std = 82.28 ± 23.61 
+ HI = 1.19
+ D95 = 46.90
 for Fraction 4
- Mean ± std = 96.19 ± 26.54 
- HI = 1.13
- D95 = 143.64
+ Mean ± std = 82.92 ± 23.59 
+ HI = 1.19
+ D95 = 47.09
 for Fraction 5
- Mean ± std = 96.00 ± 26.49 
- HI = 1.13
- D95 = 143.66
+ Mean ± std = 82.47 ± 23.67 
+ HI = 1.20
+ D95 = 46.95
 for Fraction 6
- Mean ± std = 95.82 ± 26.64 
- HI = 1.14
- D95 = 144.25
+ Mean ± std = 82.93 ± 23.59 
+ HI = 1.19
+ D95 = 47.43
 for SUMMED Fraction 
- Mean ± std = 95.88 ± 10.82 
- HI = 0.46
- D95 = 114.43
+ Mean ± std = 82.56 ± 9.59 
+ HI = 0.48
+ D95 = 67.07
 For modality: VMAT with BVs Static
 for Fraction 1
  Mean ± std = 114.83 ± 32.83 
  HI = 1.36
- D95 = 176.96
+ D95 = 59.00
 for Fraction 2
  Mean ± std = 114.55 ± 32.31 
  HI = 1.34
- D95 = 173.85
+ D95 = 59.21
 for Fraction 3
  Mean ± std = 114.83 ± 32.25 
  HI = 1.33
- D95 = 174.03
+ D95 = 59.24
 for Fraction 4
  Mean ± std = 114.80 ± 32.37 
  HI = 1.34
- D95 = 173.62
+ D95 = 59.10
 for Fraction 5
  Mean ± std = 114.83 ± 32.49 
  HI = 1.35
- D95 = 174.40
+ D95 = 59.00
 for Fraction 6
  Mean ± std = 114.30 ± 32.17 
  HI = 1.32
- D95 = 173.04
+ D95 = 59.21
 for SUMMED Fraction 
- Mean ± std = 114.69 ± 13.35 
+ Mean ± std = 114.69 ± 13.14 
  HI = 0.48
- D95 = 137.20
+ D95 = 93.56
+For modality: allVMAT with BVs Circulating
+for Fraction 1
+ Mean ± std = 96.51 ± 25.91 
+ HI = 1.12
+ D95 = 57.17
+for Fraction 2
+ Mean ± std = 96.34 ± 26.03 
+ HI = 1.13
+ D95 = 56.58
+for Fraction 3
+ Mean ± std = 96.30 ± 26.17 
+ HI = 1.11
+ D95 = 56.56
+for Fraction 4
+ Mean ± std = 96.49 ± 26.17 
+ HI = 1.13
+ D95 = 56.13
+for Fraction 5
+ Mean ± std = 96.25 ± 25.90 
+ HI = 1.11
+ D95 = 56.27
+for Fraction 6
+ Mean ± std = 96.15 ± 25.92 
+ HI = 1.12
+ D95 = 56.51
+for SUMMED Fraction 
+ Mean ± std = 96.34 ± 10.72 
+ HI = 0.46
+ D95 = 79.24
+For modality: allVMAT with BVs Static
+for Fraction 1
+ Mean ± std = 113.47 ± 33.58 
+ HI = 1.48
+ D95 = 50.35
+for Fraction 2
+ Mean ± std = 113.42 ± 33.39 
+ HI = 1.48
+ D95 = 50.67
+for Fraction 3
+ Mean ± std = 113.43 ± 33.28 
+ HI = 1.50
+ D95 = 50.59
+for Fraction 4
+ Mean ± std = 113.48 ± 33.66 
+ HI = 1.50
+ D95 = 50.59
+for Fraction 5
+ Mean ± std = 113.32 ± 33.17 
+ HI = 1.48
+ D95 = 51.31
+for Fraction 6
+ Mean ± std = 112.89 ± 33.17 
+ HI = 1.48
+ D95 = 50.84
+for SUMMED Fraction 
+ Mean ± std = 113.33 ± 13.71 
+ HI = 0.51
+ D95 = 90.70
 For modality: TMI with BVs Circulating
 for Fraction 1
  Mean ± std = 68.49 ± 17.87 
  HI = 1.13
- D95 = 104.54
+ D95 = 47.07
 for Fraction 2
  Mean ± std = 68.35 ± 17.55 
  HI = 1.12
- D95 = 103.91
+ D95 = 47.17
 for Fraction 3
  Mean ± std = 68.42 ± 17.60 
  HI = 1.12
- D95 = 104.28
+ D95 = 47.15
 for Fraction 4
  Mean ± std = 68.26 ± 17.45 
  HI = 1.10
- D95 = 104.24
+ D95 = 46.99
 for Fraction 5
  Mean ± std = 68.44 ± 17.75 
  HI = 1.13
- D95 = 104.58
+ D95 = 47.05
 for Fraction 6
  Mean ± std = 68.26 ± 17.71 
  HI = 1.13
- D95 = 104.09
+ D95 = 46.79
 for SUMMED Fraction 
- Mean ± std = 68.37 ± 7.29 
+ Mean ± std = 68.37 ± 7.23 
  HI = 0.44
- D95 = 81.47
+ D95 = 57.62
 For modality: TMI with BVs Static
 for Fraction 1
  Mean ± std = 85.37 ± 35.88 
  HI = 1.77
- D95 = 146.29
+ D95 = 24.31
 for Fraction 2
  Mean ± std = 84.94 ± 36.04 
  HI = 1.77
- D95 = 145.93
+ D95 = 23.45
 for Fraction 3
  Mean ± std = 85.60 ± 35.74 
  HI = 1.75
- D95 = 147.37
+ D95 = 25.24
 for Fraction 4
  Mean ± std = 85.36 ± 36.42 
  HI = 1.78
- D95 = 145.57
+ D95 = 23.69
 for Fraction 5
  Mean ± std = 85.02 ± 35.92 
  HI = 1.75
- D95 = 145.61
+ D95 = 23.80
 for Fraction 6
  Mean ± std = 85.72 ± 36.20 
  HI = 1.77
- D95 = 147.25
+ D95 = 24.34
 for SUMMED Fraction 
- Mean ± std = 85.33 ± 14.69 
- HI = 0.71
- D95 = 110.11
+ Mean ± std = 85.33 ± 14.62 
+ HI = 0.72
+ D95 = 61.67
 For modality: TMLI with BVs Circulating
 for Fraction 1
  Mean ± std = 68.41 ± 18.56 
  HI = 1.19
- D95 = 105.92
+ D95 = 45.38
 for Fraction 2
  Mean ± std = 68.26 ± 18.48 
  HI = 1.19
- D95 = 105.51
+ D95 = 45.27
 for Fraction 3
  Mean ± std = 68.28 ± 18.63 
  HI = 1.19
- D95 = 106.52
+ D95 = 45.35
 for Fraction 4
  Mean ± std = 68.47 ± 18.76 
  HI = 1.20
- D95 = 106.51
+ D95 = 45.42
 for Fraction 5
  Mean ± std = 68.17 ± 18.60 
  HI = 1.19
- D95 = 105.71
+ D95 = 45.13
 for Fraction 6
  Mean ± std = 68.39 ± 18.69 
  HI = 1.19
- D95 = 106.34
+ D95 = 45.19
 for SUMMED Fraction 
- Mean ± std = 68.33 ± 7.53 
- HI = 0.45
- D95 = 81.72
+ Mean ± std = 68.33 ± 7.61 
+ HI = 0.46
+ D95 = 57.06
 For modality: TMLI with BVs Static
 for Fraction 1
  Mean ± std = 84.01 ± 32.92 
  HI = 1.72
- D95 = 133.12
+ D95 = 32.92
 for Fraction 2
  Mean ± std = 84.03 ± 32.52 
  HI = 1.66
- D95 = 133.18
+ D95 = 32.65
 for Fraction 3
  Mean ± std = 84.15 ± 32.39 
  HI = 1.64
- D95 = 133.37
+ D95 = 33.68
 for Fraction 4
  Mean ± std = 83.20 ± 32.38 
  HI = 1.67
- D95 = 131.41
+ D95 = 31.89
 for Fraction 5
  Mean ± std = 83.24 ± 32.42 
  HI = 1.65
- D95 = 131.99
+ D95 = 30.98
 for Fraction 6
  Mean ± std = 83.49 ± 32.27 
  HI = 1.60
- D95 = 132.48
+ D95 = 31.80
 for SUMMED Fraction 
- Mean ± std = 83.69 ± 13.31 
+ Mean ± std = 83.69 ± 13.22 
  HI = 0.66
- D95 = 106.57
+ D95 = 62.88

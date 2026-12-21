@@ -185,9 +185,10 @@ index = np.where(Summed > 1)
 # plt.figure()         
 # plt.imshow(egsphantObj.densityArray[:,:,530])   
 plt.figure()
-for i in range(199,800,100): 
+for i in range(0,3510,25): 
     print(i) 
     plt.figure()       
+    plt.title(str(i))
     plt.imshow(Summed[:,:,i], cmap='hot')  
 # plt.figure()         
 # plt.imshow(Summed[:,26,:], cmap='hot')  

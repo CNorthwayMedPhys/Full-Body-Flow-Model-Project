@@ -218,5 +218,5 @@ axs[0,1].set_facecolor('#F7F7F7')
 axs[1,0].set_facecolor('#F7F7F7')
 axs[1,1].set_facecolor('#F7F7F7')
 
-
+plt.subplots_adjust(wspace=0.5)
 plt.show()

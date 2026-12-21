@@ -11,7 +11,8 @@ I want to plot:
 import numpy as np
 import matplotlib.pyplot as plt
 import pandas as pd
-from scipy.stats import norm
+from scipy import stats
+from scipy.stats import norm, cauchy
 import seaborn as sns
 
 plt.style.use('ggplot')
@@ -26,7 +27,7 @@ df_sum = pd.read_pickle("SummedDoseResultsDataFrame.pkl")
 
 #%%
 
-modalities = ["Stationary Co-60","Swept Co-60", "VMAT", "TMI","TMLI"]
+modalities = ["Stationary Co-60","Swept Co-60", "VMAT", "allVMAT", "TMI","TMLI"]
 i = 0
 
 x_lims = [[(1,3.25), (9,15)],
@@ -38,7 +39,7 @@ x_lims = [[(1,3.25), (9,15)],
 for modality in modalities:
     x_lim = x_lims[i]
     #Prep SubPlots
-    fig, axs = plt.subplots(2, 2, figsize=(8, 8)) 
+    fig, axs = plt.subplots(1, 2, figsize=(8, 4)) 
     
     
     subset = df[df['Modality']==modality]
@@ -49,64 +50,67 @@ for modality in modalities:
     oneFracCirc = subset[subset["Motion"]=="Circulating"]["Dose"].to_numpy()
     mu, std = norm.fit(oneFracCirc)
     
-    oneFracStatic = subset[subset["Motion"]=="Static"]["Dose"].to_numpy()
+    #oneFracStatic = subset[subset["Motion"]=="Static"]["Dose"].to_numpy()
     
     sixFracCirc = subset_sum[subset_sum["Motion"]=="Circulating"]["Dose"].to_numpy()
     sixFracStatic = subset_sum[subset_sum["Motion"]=="Static"]["Dose"].to_numpy()
     
-    sns.histplot( data=oneFracCirc,stat="density", ax = axs[0,0], color = palette [i], 
+    sns.histplot( data=oneFracCirc,stat="density", ax = axs[0], color = palette [i], 
                  alpha = 0.5,
                  edgecolor="none",
                  binwidth= 0.05)
     x = np.linspace(np.min(oneFracCirc),np.max(oneFracCirc), 200)
     mu, std = norm.fit(oneFracCirc)
-    axs[0,0].plot(x, norm.pdf(x, mu, std), color = palette[i])
+    axs[0].plot(x, norm.pdf(x, mu, std), color = palette[i])
                   
-    sns.histplot( data=oneFracStatic,stat="density", ax = axs[0,1],  color = palette [i],
-                 alpha = 0.5,
-                 edgecolor="none",
-                 binwidth= 0.05)
-    x = np.linspace(np.min(oneFracStatic),np.max(oneFracStatic), 200)
-    mu, std = norm.fit(oneFracStatic)
-    axs[0,1].plot(x, norm.pdf(x, mu, std), color = palette[i])
+    #sns.histplot( data=oneFracStatic,stat="density", ax = axs[0,1],  color = palette [i],
+                 # alpha = 0.5,
+                 # edgecolor="none",
+                 # binwidth= 0.05)
+    #x = np.linspace(np.min(oneFracStatic),np.max(oneFracStatic), 200)
+    #mu, std = norm.fit(oneFracStatic)
+    #axs[0,1].plot(x, norm.pdf(x, mu, std), color = palette[i])
     
-    sns.histplot( data=sixFracCirc,stat="density", ax = axs[1,0], color = palette [i],
+    sns.histplot( data=sixFracCirc,stat="density", ax = axs[1], color = palette [i],
                  alpha = 0.5,
                  edgecolor="none",
                  binwidth= 0.1)
     x = np.linspace(sixFracCirc.min(), sixFracCirc.max(), 200)
     mu, std = norm.fit(sixFracCirc)
-    axs[1,0].plot(x, norm.pdf(x, mu, std), color = palette[i])
+    #loc, scale = cauchy.fit(sixFracCirc)
+    axs[1].plot(x, norm.pdf(x, mu, std), color = palette[i])
+    #axs[1,0].plot(x,cauchy.pdf(x,loc=loc,scale=scale))
+    res = stats.normaltest(sixFracCirc)
+    print(res.pvalue)
     
     
-    
-    sns.histplot( data=sixFracStatic,stat="density", ax = axs[1,1], color = palette [i],
-                 alpha = 0.5,
-                 edgecolor="none",
-                 binwidth= 0.1)
-    x = np.linspace(sixFracStatic.min(), sixFracStatic.max(), 200)
-    mu, std = norm.fit(sixFracStatic)
-    axs[1,1].plot(x, norm.pdf(x, mu, std), color = palette[i])
+    #sns.histplot( data=sixFracStatic,stat="density", ax = axs[1,1], color = palette [i],
+    #              alpha = 0.5,
+    #              edgecolor="none",
+    #              binwidth= 0.1)
+    # x = np.linspace(sixFracStatic.min(), sixFracStatic.max(), 200)
+    # mu, std = norm.fit(sixFracStatic)
+    # axs[1,1].plot(x, norm.pdf(x, mu, std), color = palette[i])
 
-    axs[1,0].set_xlabel("Dose (Gy)")
-    axs[1,1].set_xlabel("Dose (Gy)")
+    axs[0].set_xlabel("Dose (Gy)")
+    axs[1].set_xlabel("Dose (Gy)")
     
-    axs[0,0].set_title("Circulating Blood after 1 Fx", size = "large",
+    axs[0].set_title("Circulating Blood after 1 Fx", size = "large",
                        fontfamily = 'sans-serif', color = '#555555')
-    axs[0,1].set_title("Static Blood after 1 Fx", size = "large",
+    #axs[0,1].set_title("Static Blood after 1 Fx", size = "large",
+                       #fontfamily = 'sans-serif', color = '#555555')
+    axs[1].set_title("Circulating Blood after 6 Fx", size = "large",
                        fontfamily = 'sans-serif', color = '#555555')
-    axs[1,0].set_title("Circulating Blood after 6 Fx", size = "large",
-                       fontfamily = 'sans-serif', color = '#555555')
-    axs[1,1].set_title("Static Blood after 6 Fx", size = "large",
-                       fontfamily = 'sans-serif', color = '#555555')
+    #axs[1,1].set_title("Static Blood after 6 Fx", size = "large",
+                       #fontfamily = 'sans-serif', color = '#555555')
     
-    axs[0,0].set_ylabel("Probabilty Density")
-    axs[1,0].set_ylabel("Probabilty Density")
-    axs[0,1].set_ylabel("")
-    axs[1,1].set_ylabel("")
+    axs[0].set_ylabel("Probabilty Density")
+    #axs[1,0].set_ylabel("Probabilty Density")
+    axs[1].set_ylabel("")
+    #axs[1,1].set_ylabel("")
     
-    fig.suptitle(modality, fontsize=14,  y=0.96)
-    plt.subplots_adjust(hspace = 0.3, wspace=0.3)
+    fig.suptitle(modality, fontsize=14,  y=1)
+    plt.subplots_adjust(hspace = 0.3, wspace=0.2)
     plt.show()
     i += 1
 

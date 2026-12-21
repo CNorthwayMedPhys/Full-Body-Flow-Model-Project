@@ -11,11 +11,11 @@ import physt
 import matplotlib.pyplot as plt
 #%%Files names and manual data 
 fieldnames = ['Abdomen', 'Chest', 'Feet','Head','Knee','Pelvis']#, 'LFoot', 'RFoot']#'HeadL', 'HeadR'
-compartmentnumbers = [0,1,2,3,4,5,6,7,8,9,10,12,15,18,19,20,21,22,23,24,25,26,27]
+compartmentnumbers = [23,24,25,26,27] #0,1,2,3,4,5,6,7,8,9,10,12,15,18,19,20,21,22,
 
 cd = os.getcwd()
 
-binWidths = [0.25,0.75] #[0.025,0.05,0.075,0.1
+binWidths = [0.75] #[0.025,0.05,0.075,0.1,0.,25
 
 
 cd = os.getcwd()

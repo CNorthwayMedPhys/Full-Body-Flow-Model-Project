@@ -62,7 +62,7 @@ for i, word in enumerate(frac):
     axs[i].scatter([mean], [0.2], color='black', s=10)
   # display word on left
     axs[i].text(
-        0.4, 0.15,
+        0.4, 0.3,
         word.upper(),
         ha='left',
         fontsize=10
@@ -115,6 +115,85 @@ fig.text(
     fontsize=20
 )  
 plt.show()
+
+#%%
+fig, axs = plt.subplots(nrows=ngroups, ncols=1, figsize=(8, 10))
+axs = axs.flatten() # needed to access each individual axis    
+df_subset = df[df['Modality'] == 'allVMAT']
+
+# iterate over axes
+words = df.sort_values('Dose')['Fraction'].unique().tolist()
+for i, word in enumerate(frac):
+   
+    # subset the data for each word
+    subset = df_subset[df_subset['Fraction'] == word]
+
+    # plot the distribution of prices
+    sns.kdeplot(
+        subset['Dose'],
+        shade=True,
+        bw_adjust = bandwidth,
+        ax=axs[i]
+    )
+    # mean value as a reference
+    mean = subset['Dose'].mean()
+    axs[i].scatter([mean], [0.2], color='black', s=10)
+  # display word on left
+    axs[i].text(
+        0.4, 0.15,
+        word.upper(),
+        ha='left',
+        fontsize=10
+    )
+    #Calcualte and display the HI for every fraction
+    HI = calculate_HI(subset['Dose'])
+    axs[i].text(
+        3.4, 0.15,
+        'HI = '+f"{np.round(HI,decimals=2):.2f}",
+        ha='left',
+        fontsize=15
+    )
+    # global mean reference line
+    global_mean = df_subset['Dose'].mean()
+    axs[i].axvline(global_mean, color='#525252', linestyle='--')
+#     # set title and labels
+    axs[i].set_xlim(0.4, 4)
+    # axs[i].set_ylim(0, 0.001)
+    axs[i].set_ylabel('')
+    axs[i].set_axis_off()
+    if i == 5:
+        values = [0.4,1,1.6,2.2,2.8,3.4,4]
+        for value in values:
+            axs[i].text(
+                value, -0.1,
+                f'{value}',
+                ha='center',
+                fontsize=10
+            )
+
+    
+text = 'Mean Dose across All Fractions'
+fig.text(
+    0.48, 0.88,
+    text,
+    ha='left',
+    fontsize=12
+)
+text = "Dose (Gy)"
+fig.text(
+    0.5, 0.06,
+    text,
+    ha='center',
+    fontsize=14
+)
+fig.text(
+    0.5, 0.92,
+    'all VMAT TBI',
+    ha='center',
+    fontsize=20
+)  
+plt.show()
+
 
 #%% TMI Dose
  

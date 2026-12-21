@@ -885,7 +885,7 @@ class Network (object):
 #Load in treatment plan
 dfTreatmentPlan = readTreatmentPlan(treatmentplan)    
 
-for j in range(2,6):
+for j in range(0,4):
 
     #Construct and intialize the network
     nt = Network(dt, BV_num)

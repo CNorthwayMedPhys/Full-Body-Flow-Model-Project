@@ -14,7 +14,7 @@ df = pd.read_pickle('SummedDoseResultsDataFrame.pkl')
 df= df[df['Motion']=='Circulating']
 #df = df.drop(df[df['Modality']=='allVMAT'].index)
 #%%
-MODALITY = ["Static Co-60", "Swept Co-60", "VMAT",'allVMAT', "TMI"]
+MODALITY = ["Stationary Co-60", "Swept Co-60", "VMAT",'allVMAT', "TMI", "TMLI"]
 fig, ax = plt.subplots(figsize=(7, 10))
 
 pt.half_violinplot(x="Dose", y="Modality", data=df, palette = 'colorblind',
@@ -33,26 +33,26 @@ pt.half_violinplot(x="Dose", y="Modality", data=df, palette = 'colorblind',
 #     # Add the rain using the scatter method.
 #     ax.scatter(x, y, alpha=0.25)
 
-# 1. Calculate outlier bounds (1.5 * IQR) per category
-q1 = df.groupby('Modality', observed=False)['Dose'].transform('quantile', 0.25)
-q3 = df.groupby('Modality', observed=False)['Dose'].transform('quantile', 0.75)
-iqr = q3 - q1
+# # 1. Calculate outlier bounds (1.5 * IQR) per category
+# q1 = df.groupby('Modality', observed=False)['Dose'].transform('quantile', 0.25)
+# q3 = df.groupby('Modality', observed=False)['Dose'].transform('quantile', 0.75)
+# iqr = q3 - q1
 
-outliers = df[
-    (df['Dose'] < (q1 - 1.5 * iqr)) | (df['Dose'] > (q3 + 1.5 * iqr))
-]
+# outliers = df[
+#     (df['Dose'] < (q1 - 1.5 * iqr)) | (df['Dose'] > (q3 + 1.5 * iqr))
+# ]
 
-# 3. Overlay jittered outliers
-sns.stripplot(
-    data=outliers,
-    x='Dose',
-    y='Modality',
-    jitter=0.1,
-    size=4,
-    alpha = 0.6,
-    ax=ax,
-    palette = 'colorblind',
-)
+# # 3. Overlay jittered outliers
+# sns.stripplot(
+#     data=outliers,
+#     x='Dose',
+#     y='Modality',
+#     jitter=0.1,
+#     size=4,
+#     alpha = 0.6,
+#     ax=ax,
+#     palette = 'colorblind',
+# )
 
 
 boxplot_data = [
@@ -69,7 +69,7 @@ boxprops = {"linewidth": 1.5, "color": "#a9a9a9"}
 # Vertical positions for the boxplots
 # Positions are shifted now
 SHIFT = 0
-POSITIONS = [0 + SHIFT, 1 + SHIFT, 2 + SHIFT, 3+ SHIFT, 4+SHIFT]
+POSITIONS = [0 + SHIFT, 1 + SHIFT, 2 + SHIFT, 3+ SHIFT, 4+SHIFT,  5+SHIFT]
 
 ax.boxplot(boxplot_data,
            vert=False, 
@@ -99,7 +99,7 @@ df= df[df['Motion']=='Circulating']
 df =df[df['Fraction']=='Fraction 1']
 
 #%%
-MODALITY = ["Static Co-60", "Swept Co-60", "VMAT",'allVMAT', "TMI"]
+MODALITY = ["Stationary Co-60", "Swept Co-60", "VMAT",'allVMAT', "TMI", "TMLI"]
 fig, ax = plt.subplots(figsize=(7, 10))
 
 pt.half_violinplot(x="Dose", y="Modality", data=df, palette = 'colorblind',
@@ -118,26 +118,26 @@ pt.half_violinplot(x="Dose", y="Modality", data=df, palette = 'colorblind',
 #     # Add the rain using the scatter method.
 #     ax.scatter(x, y, alpha=0.25)
 
-# 1. Calculate outlier bounds (1.5 * IQR) per category
-q1 = df.groupby('Modality', observed=False)['Dose'].transform('quantile', 0.25)
-q3 = df.groupby('Modality', observed=False)['Dose'].transform('quantile', 0.75)
-iqr = q3 - q1
+# # 1. Calculate outlier bounds (1.5 * IQR) per category
+# q1 = df.groupby('Modality', observed=False)['Dose'].transform('quantile', 0.25)
+# q3 = df.groupby('Modality', observed=False)['Dose'].transform('quantile', 0.75)
+# iqr = q3 - q1
 
-outliers = df[
-    (df['Dose'] < (q1 - 1.5 * iqr)) | (df['Dose'] > (q3 + 1.5 * iqr))
-]
+# outliers = df[
+#     (df['Dose'] < (q1 - 1.5 * iqr)) | (df['Dose'] > (q3 + 1.5 * iqr))
+# ]
 
-# 3. Overlay jittered outliers
-sns.stripplot(
-    data=outliers,
-    x='Dose',
-    y='Modality',
-    jitter=0.1,
-    size=4,
-    alpha = 0.6,
-    ax=ax,
-    palette = 'colorblind',
-)
+# # 3. Overlay jittered outliers
+# sns.stripplot(
+#     data=outliers,
+#     x='Dose',
+#     y='Modality',
+#     jitter=0.1,
+#     size=4,
+#     alpha = 0.6,
+#     ax=ax,
+#     palette = 'colorblind',
+# )
 
 
 boxplot_data = [
@@ -154,7 +154,7 @@ boxprops = {"linewidth": 1.5, "color": "#a9a9a9"}
 # Vertical positions for the boxplots
 # Positions are shifted now
 SHIFT = 0
-POSITIONS = [0 + SHIFT, 1 + SHIFT, 2 + SHIFT, 3+ SHIFT, 4+SHIFT]
+POSITIONS = [0 + SHIFT, 1 + SHIFT, 2 + SHIFT, 3+ SHIFT, 4+SHIFT, 5+SHIFT]
 
 ax.boxplot(boxplot_data,
            vert=False, 

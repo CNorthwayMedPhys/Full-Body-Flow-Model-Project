@@ -19,7 +19,8 @@ def writeSeq(filename,sI,eI,muList, dataList):
     writeflag = 0
     for i in range(len(muList)):
         mu = muList[i].strip()
-        mu = np.round(float(mu),decimals=4)
+        if mu != "":
+            mu = np.round(float(mu),decimals=4)
         if mu == sI or i == 0:
             writeflag = 1
         if writeflag ==1:

@@ -183,7 +183,7 @@ def MU2Time(MUarray,key):
 #%%Files names and manual data 
 
 cd = os.getcwd()
-num_files  = 180
+num_files  = 80
 num_fields = 6
 filePath = "lowDRVMAT_Files\\4DDose_Raw_Data\\Vessels"
 

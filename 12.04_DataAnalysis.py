@@ -28,7 +28,7 @@ df_sum = pd.read_pickle("SummedDoseResultsDataFrame.pkl")
 
 #%% I want to write results into a text file instead printing into the terminal
 
-Modality = ["Stationary Co-60","Swept Co-60", "VMAT", "TMI","TMLI"]
+Modality = ["Stationary Co-60","Swept Co-60", "VMAT","allVMAT","TMI","TMLI"]
 Movement = ["Circulating", "Static"]
 Fracs = ["Fraction 1", "Fraction 2", "Fraction 3", "Fraction 4", "Fraction 5", "Fraction 6"]
 

@@ -1,9 +1,9 @@
 iso, time(s), MU, timebetween(s)
-Chest,474.71,1560,120
+Chest,243.07,1260,120
 HeadR,6,112,30
 HeadL,6,112,240
-Abdomen,185.7,971,570
-Pelvis,184.77,1072,120
+Abdomen,198.24,1327,570
+Pelvis,180.77,1061,120
 KneeAnt,8,150,30
 KneePost,8,150,120
 LFoot,8,214,30

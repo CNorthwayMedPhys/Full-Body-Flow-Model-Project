@@ -1,7 +1,10 @@
 iso, time(s), MU, timebetween(s)
-Chest,763.38,1260,120
-Head,121.31,758,120
+Chest,936.98,1560,120
+HeadR,6,112,30
+HeadL,6,112,240
 Abdomen,198.24,1327,570
 Pelvis,180.77,1061,120
-Knee,119.94,670,120
-Feet,137.32,1203,1
+KneeAnt,8,150,30
+KneePost,8,150,120
+LFoot,8,214,30
+RFoot,8,214,2
